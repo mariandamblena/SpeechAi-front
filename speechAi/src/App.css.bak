@@ -1,0 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Euclid+Circular+A:wght@500&display=swap');
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #242424;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Demo Section Styles */
+.demo-section {
+  min-height: 100vh;
+  background: #1a1a1a;
+  scroll-margin-top: 0;
+}
+
+.demo-nav {
+  background: rgba(17, 25, 40, 0.95);
+  backdrop-filter: blur(8px);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(52, 152, 219, 0.2);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.nav-logo-img {
+  height: 40px;
+  width: auto;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-name {
+  color: white;
+  font-size: 0.9rem;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(52, 152, 219, 0.5);
+}
+
+.demo-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 70px);
+  padding: 2rem;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.action-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  color: white;
+  font-family: 'Euclid Circular A', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 200px;
+}
+
+.action-button:hover {
+  background: rgba(52, 152, 219, 0.1);
+  border-color: rgba(52, 152, 219, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(52, 152, 219, 0.2);
+}
+
+.button-icon {
+  font-size: 2.5rem;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  background: #242424;
+}
+
+.landing-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+
+.logo {
+  width: 300px;
+  height: auto;
+  display: block;
+}
+
+.progress-container {
+  width: 300px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #3498db, #2ecc71);
+  border-radius: 16px;
+  transition: width 0.3s ease;
+}
+
+.progress-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  font-family: 'Euclid Circular A', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-align: center;
+  z-index: 2;
+}
+
+.progress-text {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 0.875rem;
+}
+
+.arrow-button {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 16px 32px;
+  font-family: 'Euclid Circular A', sans-serif;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+}
+
+.arrow-text {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  opacity: 0.7;
+  transition: opacity 300ms;
+  color: white;
+}
+
+.arrow {
+  font-size: 24px;
+  animation: floatingArrow 2s ease-in-out infinite;
+  background: linear-gradient(90deg, #3498db, #2ecc71);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes floatingArrow {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+  100% { transform: translateY(0); }
+}
+
+.arrow-button:hover .arrow-text {
+  opacity: 1;
+}
+
+.demo-section {
+  min-height: 100vh;
+  background: #1a1a1a;
+}
+
+@keyframes dots {
+  0%,
+  20% {
+    content: ".";
+  }
+  40% {
+    content: "..";
+  }
+  60%,
+  100% {
+    content: "...";
+  }
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* Replace the existing demo-button styles with these new styles */
+
+.arrow-button {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 16px 32px;
+  font-family: 'Euclid Circular A', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+}
+
+.arrow-text {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  opacity: 0.7;
+  transition: opacity 300ms;
+}
+
+.arrow {
+  font-size: 24px;
+  animation: floatingArrow 2s ease-in-out infinite;
+  background: linear-gradient(90deg, #3498db, #2ecc71);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform: scaleY(0.5); /* This makes the V more flat/wide */
+  display: inline-block;
+  content: "V";
+}
+
+.arrow-button:hover {
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.arrow-button:hover .arrow-text {
+  opacity: 1;
+}
+
+.demo-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent; /* Removemos el fondo gris */
+}
+
+.demo-button {
+  margin-top: 2rem;
+  padding: 12px 32px;
+  font-family: 'Euclid Circular A', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: filter 300ms, border-color 300ms;
+  text-transform: none;
+  backdrop-filter: blur(5px);
+}
+
+.demo-button:hover {
+  filter: drop-shadow(0 0 2em #3498dbaa);
+  border-color: #3498db;
+}
+
+.demo-button:active {
+  filter: drop-shadow(0 0 1em #3498dbaa);
+}
+
