@@ -22,26 +22,23 @@
   height: auto;
   object-fit: contain;
   margin-bottom: 2rem;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
 }
 
-h1 {
-  font-size: 2.5rem;
-  color: #fff;
-  margin-bottom: 2rem;
-}
-
-.dots {
-  animation: dots 1.5s infinite;
+.logo:hover {
+  filter: drop-shadow(0 0 2em #3498dbaa);
 }
 
 .progress-container {
   width: 300px;
-  height: 32px;  /* Increased height slightly */
+  height: 32px;
   background: rgba(255, 255, 255, 0.1);
   border-radius: 16px;
   position: relative;
   overflow: hidden;
-  margin-top: -90px;  /* Add this line to move it up */
+  margin-top: -90px;
 }
 
 .progress-bar {
@@ -70,64 +67,12 @@ h1 {
 
 .progress-text {
   position: absolute;
-  top: 40px;  /* Moved percentage below the bar */
+  top: 40px;
   left: 50%;
   transform: translateX(-50%);
   color: #fff;
   font-size: 0.875rem;
 }
-
-@keyframes dots {
-  0%,
-  20% {
-    content: ".";
-  }
-  40% {
-    content: "..";
-  }
-  60%,
-  100% {
-    content: "...";
-  }
-}
-
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
-}
-
-/* Replace the existing demo-button styles with these new styles */
 
 .arrow-button {
   position: fixed;
@@ -144,6 +89,7 @@ h1 {
   align-items: center;
   gap: 12px;
   transition: all 0.3s ease;
+  color: white;
 }
 
 .arrow-text {
@@ -160,9 +106,6 @@ h1 {
   background: linear-gradient(90deg, #3498db, #2ecc71);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  transform: scaleY(0.5); /* This makes the V more flat/wide */
-  display: inline-block;
-  content: "V";
 }
 
 .arrow-button:hover {
@@ -178,6 +121,132 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: transparent; /* Removemos el fondo gris */
+  padding: 2rem;
 }
 
+.feature-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.feature-grid {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem;
+  flex-wrap: nowrap;
+}
+
+.feature-button {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+.feature-button:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(52, 152, 219, 0.5);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.icon-svg path {
+  fill: #3498db;
+  transition: fill 0.3s ease;
+}
+
+.feature-button:hover .icon-svg path {
+  fill: #2ecc71;
+}
+
+.feature-title {
+  font-family: 'Euclid Circular A', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: white;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  z-index: 1;
+}
+
+.feature-description-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(52, 152, 219, 0.95);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.feature-button:hover .feature-description-overlay {
+  opacity: 1;
+}
+
+.feature-description {
+  font-family: 'Euclid Circular A', sans-serif;
+  font-size: 0.9rem;
+  color: white;
+  text-align: center;
+  line-height: 1.4;
+}
+
+@keyframes floatingArrow {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .feature-grid {
+    flex-wrap: wrap;
+  }
+  
+  .feature-button {
+    min-width: 45%;
+  }
+}
+
+@media (max-width: 768px) {
+  .feature-button {
+    min-width: 100%;
+  }
+}
