@@ -152,14 +152,6 @@
   cursor: pointer;
   transition: all 0.3s ease;
   backdrop-filter: blur(10px);
-  overflow: hidden;
-}
-
-.feature-button:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(52, 152, 219, 0.5);
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
 }
 
 .feature-icon {
@@ -195,32 +187,44 @@
   z-index: 1;
 }
 
-.feature-description-overlay {
+.feature-description-tooltip {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(52, 152, 219, 0.95);
+  bottom: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(52, 152, 219, 0.1);
   backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.feature-button:hover .feature-description-overlay {
-  opacity: 1;
-}
-
-.feature-description {
+  padding: 12px 20px;
+  border-radius: 8px;
   font-family: 'Euclid Circular A', sans-serif;
   font-size: 0.9rem;
-  color: white;
-  text-align: center;
-  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+  z-index: 10;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: fadeIn 0.2s ease-out;
+}
+
+.feature-description-tooltip::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid rgba(52, 152, 219, 0.1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
 
 @keyframes floatingArrow {
